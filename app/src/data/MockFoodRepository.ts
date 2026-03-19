@@ -1,0 +1,225 @@
+import type { FoodItem } from '../core/types';
+import type { IFoodRepository } from './FoodRepository';
+
+const MOCK_FOODS: FoodItem[] = [
+  {
+    id: 'food_001',
+    name: 'Whole Milk',
+    unit: 'ml',
+    baseQuantity: 100,
+    calories: 61,
+    protein: 3.2,
+    carbs: 4.8,
+    fat: 3.3,
+  },
+  {
+    id: 'food_002',
+    name: 'Paneer (Cottage Cheese)',
+    unit: 'g',
+    baseQuantity: 100,
+    calories: 265,
+    protein: 18.3,
+    carbs: 1.2,
+    fat: 20.8,
+  },
+  {
+    id: 'food_003',
+    name: 'Rolled Oats',
+    unit: 'g',
+    baseQuantity: 100,
+    calories: 389,
+    protein: 16.9,
+    carbs: 66.3,
+    fat: 6.9,
+  },
+  {
+    id: 'food_004',
+    name: 'Peanut Butter (Natural)',
+    unit: 'g',
+    baseQuantity: 100,
+    calories: 598,
+    protein: 22.2,
+    carbs: 21.6,
+    fat: 51.4,
+  },
+  {
+    id: 'food_005',
+    name: 'Chicken Breast (Cooked)',
+    unit: 'g',
+    baseQuantity: 100,
+    calories: 165,
+    protein: 31.0,
+    carbs: 0.0,
+    fat: 3.6,
+  },
+  {
+    id: 'food_006',
+    name: 'White Rice (Cooked)',
+    unit: 'g',
+    baseQuantity: 100,
+    calories: 130,
+    protein: 2.7,
+    carbs: 28.2,
+    fat: 0.3,
+  },
+  {
+    id: 'food_007',
+    name: 'Almonds',
+    unit: 'g',
+    baseQuantity: 100,
+    calories: 579,
+    protein: 21.2,
+    carbs: 21.7,
+    fat: 49.9,
+  },
+  {
+    id: 'food_008',
+    name: 'Banana',
+    unit: 'pcs',
+    baseQuantity: 1,
+    calories: 105,
+    protein: 1.3,
+    carbs: 27.0,
+    fat: 0.4,
+  },
+  {
+    id: 'food_009',
+    name: 'Greek Yogurt (Full Fat)',
+    unit: 'g',
+    baseQuantity: 100,
+    calories: 97,
+    protein: 9.0,
+    carbs: 3.6,
+    fat: 5.0,
+  },
+  {
+    id: 'food_010',
+    name: 'Whole Eggs',
+    unit: 'pcs',
+    baseQuantity: 1,
+    calories: 78,
+    protein: 6.3,
+    carbs: 0.6,
+    fat: 5.3,
+  },
+  {
+    id: 'food_011',
+    name: 'Brown Rice (Cooked)',
+    unit: 'g',
+    baseQuantity: 100,
+    calories: 123,
+    protein: 2.7,
+    carbs: 25.6,
+    fat: 0.9,
+  },
+  {
+    id: 'food_012',
+    name: 'Avocado',
+    unit: 'g',
+    baseQuantity: 100,
+    calories: 160,
+    protein: 2.0,
+    carbs: 8.5,
+    fat: 14.7,
+  },
+  {
+    id: 'food_013',
+    name: 'Salmon (Cooked)',
+    unit: 'g',
+    baseQuantity: 100,
+    calories: 208,
+    protein: 20.4,
+    carbs: 0.0,
+    fat: 13.4,
+  },
+  {
+    id: 'food_014',
+    name: 'Sweet Potato (Cooked)',
+    unit: 'g',
+    baseQuantity: 100,
+    calories: 90,
+    protein: 2.0,
+    carbs: 20.7,
+    fat: 0.1,
+  },
+  {
+    id: 'food_015',
+    name: 'Whey Protein Powder',
+    unit: 'g',
+    baseQuantity: 30,
+    calories: 120,
+    protein: 24.0,
+    carbs: 3.0,
+    fat: 1.5,
+  },
+  {
+    id: 'food_016',
+    name: 'Cashews',
+    unit: 'g',
+    baseQuantity: 100,
+    calories: 553,
+    protein: 18.2,
+    carbs: 30.2,
+    fat: 43.8,
+  },
+  {
+    id: 'food_017',
+    name: 'Cheddar Cheese',
+    unit: 'g',
+    baseQuantity: 100,
+    calories: 402,
+    protein: 25.0,
+    carbs: 1.3,
+    fat: 33.1,
+  },
+  {
+    id: 'food_018',
+    name: 'Chapati / Roti (Wheat)',
+    unit: 'pcs',
+    baseQuantity: 1,
+    calories: 104,
+    protein: 3.1,
+    carbs: 18.0,
+    fat: 2.5,
+  },
+  {
+    id: 'food_019',
+    name: 'Tuna (Canned in Oil)',
+    unit: 'g',
+    baseQuantity: 100,
+    calories: 198,
+    protein: 29.1,
+    carbs: 0.0,
+    fat: 8.2,
+  },
+  {
+    id: 'food_020',
+    name: 'Mixed Dal (Cooked)',
+    unit: 'g',
+    baseQuantity: 100,
+    calories: 116,
+    protein: 9.0,
+    carbs: 20.0,
+    fat: 0.4,
+  },
+];
+
+function delay(ms: number): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+export class MockFoodRepository implements IFoodRepository {
+  async searchFoods(query: string): Promise<FoodItem[]> {
+    await delay(200);
+
+    if (!query.trim()) {
+      return MOCK_FOODS;
+    }
+
+    const normalised = query.toLowerCase().trim();
+
+    return MOCK_FOODS.filter((food) =>
+      food.name.toLowerCase().includes(normalised),
+    );
+  }
+}
